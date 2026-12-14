@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Receipt | JuiceFlow</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        .receipt {
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border: 1px solid #ddd;
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+
+            body {
+                background: white !important;
+            }
+
+            .receipt {
+                border: none;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+<div class="receipt">
+
+    <div class="text-center mb-4">
+        <h2 class="text-success fw-bold">JuiceFlow</h2>
+        <p>Freshness in Every Sip.</p>
+        <h5>SALES RECEIPT</h5>
+    </div>
+
+    <hr>
+
+    <p><strong>Receipt:</strong> {{ sale.sale_number }}</p>
+    <p><strong>Date:</strong> {{ sale.created_at|date:"d M Y H:i" }}</p>
+    <p><strong>Cashier:</strong> {{ sale.cashier.get_full_name|default:sale.cashier.email }}</p>
+
+    <hr>
+
+    <table class="table table-sm">
+
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for item in sale.items.all %}
+            <tr>
+                <td>
+                    {{ item.product_name }}<br>
+                    <small>{{ item.size_name }}</small>
+                </td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.line_total }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+    <hr>
+
+    <p class="d-flex justify-content-between">
+        <span>Subtotal</span>
+        <strong>KES {{ sale.subtotal }}</strong>
+    </p>
+
+    <p class="d-flex justify-content-between">
+        <span>Discount</span>
+        <strong>KES {{ sale.discount }}</strong>
+    </p>
+
+    <h5 class="d-flex justify-content-between text-success">
+        <span>Total</span>
+        <strong>KES {{ sale.total_amount }}</strong>
+    </h5>
+
+    <p class="d-flex justify-content-between">
+        <span>Amount Received</span>
+        <strong>KES {{ sale.amount_received }}</strong>
+    </p>
+
+    <p class="d-flex justify-content-between">
+        <span>Change</span>
+        <strong>KES {{ sale.change_given }}</strong>
+    </p>
+
+    <p>
+        <strong>Payment:</strong>
+        {{ sale.get_payment_method_display }}
+    </p>
+
+    <hr>
+
+    <div class="text-center">
+        <p>Thank you for choosing JuiceFlow!</p>
+        <small>Freshness in Every Sip.</small>
+    </div>
+
+    <div class="no-print text-center mt-4">
+        <button onclick="window.print()" class="btn btn-success">
+            Print Receipt
+        </button>
+
+        <a href="{% url 'pos:new_sale' %}" class="btn btn-outline-success">
+            New Sale
+        </a>
+
+        <a href="{% url 'pos:dashboard' %}" class="btn btn-outline-secondary">
+            Dashboard
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

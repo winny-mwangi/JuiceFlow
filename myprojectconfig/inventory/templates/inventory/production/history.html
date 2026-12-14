@@ -1,0 +1,56 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <h2>Production History</h2>
+
+    <div class="card shadow-sm mt-3">
+        <div class="card-body table-responsive">
+
+            <table class="table table-striped">
+
+                <thead>
+                    <tr>
+                        <th>Recipe</th>
+                        <th>Details</th>
+                        <th>Quantity Produced</th>
+                        <th>Production Date</th>
+                        <th>Expiry Date</th>
+                        <th>Produced By</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for batch in batches %}
+                    <tr>
+                        <td>{{ batch.recipe }}</td>
+                        <td>{{ batch.quantity_produced }}</td>
+                        <td>{{ batch.production_date }}</td>
+                        <td>{{ batch.expiry_date|default:"N/A" }}</td>
+                        <td>{{ batch.produced_by|default:"N/A" }}</td>
+                        <td>{{ batch.notes|default:"-" }}</td>
+                        <td>
+                        <a href="{% url 'production_batch_detail' batch.id %}"
+                        class="btn btn-sm btn-primary">
+                        View Batch
+                        </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6">No production history available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

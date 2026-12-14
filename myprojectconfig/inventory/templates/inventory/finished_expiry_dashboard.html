@@ -1,0 +1,149 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Finished Juice Expiry Management</h2>
+            <p class="text-muted">
+                Monitor juice batches approaching or past their expiry dates.
+            </p>
+        </div>
+
+        <a href="{% url 'expiry_dashboard' %}" class="btn btn-outline-secondary">
+            Ingredient Expiry
+        </a>
+    </div>
+
+    <div class="row mb-4">
+
+        <div class="col-md-6">
+            <div class="card border-warning shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted">Batches Expiring Within 7 Days</h6>
+                    <h2 class="text-warning">{{ expiring_count }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card border-danger shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted">Expired Batches</h6>
+                    <h2 class="text-danger">{{ expired_count }}</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-warning text-dark">
+            <h5 class="mb-0">Juice Batches Approaching Expiry</h5>
+        </div>
+
+        <div class="card-body table-responsive">
+
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Batch</th>
+                        <th>Quantity Produced</th>
+                        <th>Production Date</th>
+                        <th>Expiry Date</th>
+                        <th>Days Remaining</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for batch in expiring_batches %}
+                    <tr>
+                        <td>
+                            {{ batch.product_stock.product_size.product.name }}
+                        </td>
+
+                        <td>{{ batch.id }}</td>
+
+                        <td>{{ batch.quantity_produced }}</td>
+
+                        <td>{{ batch.production_date }}</td>
+
+                        <td>{{ batch.expiry_date }}</td>
+
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                {{ batch.expiry_date|timeuntil }}
+                            </span>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">
+                            No finished juice batches are approaching expiry.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-danger text-white">
+            <h5 class="mb-0">Expired Juice Batches</h5>
+        </div>
+
+        <div class="card-body table-responsive">
+
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Batch</th>
+                        <th>Quantity Produced</th>
+                        <th>Production Date</th>
+                        <th>Expiry Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for batch in expired_batches %}
+                    <tr>
+                        <td>
+                            {{ batch.product_stock.product_size.product.name }}
+                        </td>
+
+                        <td>{{ batch.id }}</td>
+
+                        <td>{{ batch.quantity_produced }}</td>
+
+                        <td>{{ batch.production_date }}</td>
+
+                        <td>
+                            <span class="badge bg-danger">
+                                {{ batch.expiry_date }}
+                            </span>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">
+                            No expired juice batches found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

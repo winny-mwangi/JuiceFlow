@@ -1,0 +1,95 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <h2>Finished Goods Wastage</h2>
+
+    <p class="text-muted">
+        Record expired, damaged, spoiled or contaminated juice.
+    </p>
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+            <h5 class="mb-0">Record Finished Product Wastage</h5>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="btn btn-danger">
+                    Record Wastage
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+            <h5 class="mb-0">Wastage History</h5>
+        </div>
+
+        <div class="card-body table-responsive">
+
+            <table class="table table-hover">
+
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Batch</th>
+                        <th>Quantity</th>
+                        <th>Reason</th>
+                        <th>Recorded By</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for record in records %}
+
+                    <tr>
+                        <td>
+                            {{ record.product_stock.product_size.product.name }}
+                        </td>
+
+                        <td>{{ record.production_batch.id }}</td>
+
+                        <td>{{ record.quantity }}</td>
+
+                        <td>{{ record.get_reason_display }}</td>
+
+                        <td>{{ record.recorded_by|default:"System" }}</td>
+
+                        <td>{{ record.created_at|date:"d M Y H:i" }}</td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">
+                            No finished goods wastage recorded yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

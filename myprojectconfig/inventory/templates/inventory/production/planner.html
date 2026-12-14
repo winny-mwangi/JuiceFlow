@@ -1,0 +1,98 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <h2>Production Planner</h2>
+
+    <p class="text-muted">
+        Calculate ingredient requirements before starting production.
+    </p>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <form method="GET">
+                {{ form.as_p }}
+
+                <button type="submit" class="btn btn-success">
+                    Calculate Requirements
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+    {% if requirements %}
+
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+            <h5>Ingredient Requirements</h5>
+            <p class="mb-0">
+                Planned production: {{ planned_quantity }} units
+            </p>
+        </div>
+
+        <div class="card-body table-responsive">
+
+            <table class="table table-striped">
+
+                <thead>
+                    <tr>
+                        <th>Ingredient</th>
+                        <th>Required</th>
+                        <th>Available</th>
+                        <th>Availability</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in requirements %}
+                    <tr>
+                        <td>{{ item.ingredient.name }}</td>
+                        <td>{{ item.required }}</td>
+                        <td>{{ item.available }}</td>
+
+                        <td>
+                            {% if item.sufficient %}
+                                <span class="badge bg-success">
+                                    Sufficient
+                                </span>
+                            {% else %}
+                                <span class="badge bg-danger">
+                                    Insufficient
+                                </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+            {% if can_produce %}
+                <div class="alert alert-success">
+                    All ingredients appear sufficient for this production plan.
+                </div>
+
+                <a href="{% url 'create_production' %}"
+                   class="btn btn-success">
+                    Proceed to Production
+                </a>
+            {% else %}
+                <div class="alert alert-danger">
+                    Production cannot proceed with the current ingredient stock.
+                    Review the insufficient ingredients.
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,101 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Production Management</h2>
+            <p class="text-muted">Manage juice manufacturing activities.</p>
+        </div>
+
+        <a href="{% url 'create_production' %}"
+           class="btn btn-success">
+            + New Production
+        </a>
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+            <div class="card shadow-sm p-3">
+                <h6>Total Production</h6>
+                <h3>{{ total_produced }}</h3>
+                <small>Units produced</small>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm p-3">
+                <h6>Today's Production</h6>
+                <h3>{{ today_produced }}</h3>
+                <small>Units produced today</small>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm p-3">
+                <h6>Active Recipes</h6>
+                <h3>{{ active_recipes }}</h3>
+                <small>Available recipes</small>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm p-3">
+                <h6>Product Stock Records</h6>
+                <h3>{{ available_stock }}</h3>
+                <small>Tracked product sizes</small>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between">
+            <h5 class="mb-0">Recent Production</h5>
+
+            <a href="{% url 'production_history' %}">
+                View All
+            </a>
+        </div>
+
+        <div class="card-body table-responsive">
+
+            <table class="table table-striped">
+
+                <thead>
+                    <tr>
+                        <th>Recipe</th>
+                        <th>Quantity</th>
+                        <th>Production Date</th>
+                        <th>Expiry Date</th>
+                        <th>Produced By</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for batch in batches %}
+                    <tr>
+                        <td>{{ batch.recipe }}</td>
+                        <td>{{ batch.quantity_produced }}</td>
+                        <td>{{ batch.production_date }}</td>
+                        <td>{{ batch.expiry_date|default:"Not specified" }}</td>
+                        <td>{{ batch.produced_by|default:"N/A" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5">No production recorded yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

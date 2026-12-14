@@ -1,0 +1,82 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Production Batch Details</h2>
+            <p class="text-muted">Batch ID: {{ batch.id }}</p>
+        </div>
+
+        <a href="{% url 'production_history' %}"
+           class="btn btn-outline-secondary">
+            Back to History
+        </a>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header">
+                    Production Information
+                </div>
+
+                <div class="card-body">
+                    <p><strong>Recipe:</strong> {{ batch.recipe }}</p>
+
+                    <p>
+                        <strong>Product:</strong>
+                        {{ batch.product_stock.product_size.product.name }}
+                    </p>
+
+                    <p>
+                        <strong>Quantity Produced:</strong>
+                        {{ batch.quantity_produced }}
+                    </p>
+
+                    <p>
+                        <strong>Production Date:</strong>
+                        {{ batch.production_date }}
+                    </p>
+
+                    <p>
+                        <strong>Produced By:</strong>
+                        {{ batch.produced_by|default:"Not specified" }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header">
+                    Batch Information
+                </div>
+
+                <div class="card-body">
+                    <p>
+                        <strong>Expiry Date:</strong>
+                        {{ batch.expiry_date|default:"Not specified" }}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        {{ batch.get_status_display }}
+                    </p>
+
+                    <p>
+                        <strong>Notes:</strong>
+                        {{ batch.notes|default:"No notes recorded" }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
