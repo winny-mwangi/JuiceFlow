@@ -810,9 +810,12 @@
     border-top: 1px solid #e5e9e1;
     display: flex;
     flex-wrap: wrap;
-    gap: 1.5rem 2rem;
-    justify-content: space-between;
-    padding: 2rem 0;
+    gap: 2rem;
+    padding: 2.5rem 0;
+}
+
+.contact-info {
+    flex: 1 1 280px;
 }
 
 .contact-panel .eyebrow {
@@ -837,6 +840,23 @@
     display: flex;
     flex-wrap: wrap;
     gap: .75rem;
+    margin-top: 1.25rem;
+}
+
+.contact-map {
+    border: 1px solid #dde4da;
+    border-radius: 12px;
+    box-shadow: 0 14px 32px rgba(31, 74, 52, .08);
+    flex: 1.35 1 420px;
+    height: 320px;
+    overflow: hidden;
+}
+
+.contact-map iframe {
+    border: 0;
+    display: block;
+    height: 100%;
+    width: 100%;
 }
 
 .btn-outline-juice {

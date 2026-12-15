@@ -6,6 +6,17 @@
 
     <h2 class="mb-4">JuiceFlow Point of Sale</h2>
 
+    {% if messages %}
+        <div aria-live="polite">
+            {% for message in messages %}
+                <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}"
+                     role="alert">
+                    {{ message|linebreaksbr }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
     <div class="row g-4">
 
         <div class="col-lg-7">
@@ -75,12 +86,15 @@
 
                     <label class="form-label">Discount (KES)</label>
                     {{ form.discount }}
+                    {{ form.discount.errors }}
 
                     <label class="form-label mt-3">Amount Received (KES)</label>
                     {{ form.amount_received }}
+                    {{ form.amount_received.errors }}
 
                     <label class="form-label mt-3">Payment Method</label>
                     {{ form.payment_method }}
+                    {{ form.payment_method.errors }}
 
                     <div class="mt-3">
                         <h5>
@@ -106,8 +120,17 @@
 </div>
 
 
+{{ restored_items|json_script:"restoredSaleItems" }}
+
 <script>
 let cart = {};
+const restoredItems = JSON.parse(
+    document.getElementById("restoredSaleItems").textContent
+);
+
+restoredItems.forEach(item => {
+    cart[item.id] = item;
+});
 
 function addProduct(id, name, size, price) {
 
@@ -199,6 +222,8 @@ function renderCart() {
 document.getElementById("id_discount").addEventListener(
     "input", renderCart
 );
+
+renderCart();
 </script>
 
 {% endblock %}
